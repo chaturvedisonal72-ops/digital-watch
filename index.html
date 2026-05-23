@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Ultimate Smart Dashboard</title>
+
+<!-- GOOGLE FONT -->
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- ICONS -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<!-- LIBRARIES -->
+
+<script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<style>
+
+:root{
+
+  --primary:#00e5ff;
+  --secondary:#7c4dff;
+
+  --bg:#081120;
+
+  --glass:
+  rgba(255,255,255,0.08);
+
+  --text:#ffffff;
+}
+
+*{
+
+  margin:0;
+  padding:0;
+
+  box-sizing:border-box;
+
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+
+  background:
+  linear-gradient(
+  -45deg,
+  #081120,
+  #0f172a,
+  #1e3a8a,
+  #7c3aed
+  );
+
+  background-size:400% 400%;
+
+  animation:bgMove 15s ease infinite;
+
+  color:var(--text);
+
+  overflow-x:hidden;
+
+  min-height:100vh;
+}
+
+@keyframes bgMove{
+
+  0%{
+    background-position:0% 50%;
+  }
+
+  50%{
+    background-position:100% 50%;
+  }
+
+  100%{
+    background-position:0% 50%;
+  }
+}
+
+/* BACKGROUND GLOW */
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+
+  width:500px;
+  height:500px;
+
+  background:
+  radial-gradient(
+  var(--primary),
+  transparent 70%
+  );
+
+  top:-150px;
+  right:-150px;
+
+  opacity:0.15;
+
+  filter:blur(100px);
+
+  z-index:-2;
+
+  animation:floatGlow 8s ease infinite;
+}
+
+@keyframes floatGlow{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(40px);
+  }
+}
+
+/* PARTICLES */
+
+#particles-js{
+
+  position:fixed;
+
+  width:100%;
+  height:100%;
+
+  z-index:-1;
+}
+
+/* CURSOR GLOW */
+
+.cursor-glow{
+
+  position:fixed;
+
+  width:300px;
+  height:300px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+  circle,
+  rgba(0,229,255,0.2),
+  transparent
+  );
+
+  pointer-events:none;
+
+  transform:translate(-50%,-50%);
+
+  z-index:-1;
+}
+
+/* MAIN */
+
+.dashboard{
+
+  width:95%;
+  max-width:1600px;
+
+  margin:20px auto;
+}
+
+/* TOPBAR */
+
+.topbar{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:20px;
+
+  margin-bottom:30px;
+}
+
+.title{
+
+  font-size:36px;
+
+  font-weight:700;
+
+  text-shadow:
+  0 0 5px #fff,
+  0 0 10px var(--primary),
+  0 0 20px var(--primary);
+}
+
+.actions{
+
+  display:flex;
+
+  gap:12px;
+
+  flex-wrap:wrap;
+}
+
+/* BUTTONS */
+
+button{
+
+  border:none;
+
+  padding:12px 20px;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  font-weight:600;
+
+  transition:
+  transform 0.3s ease,
+  box-shadow 0.3s ease;
+}
+
+button:hover{
+
+  transform:
+  translateY(-4px)
+  scale(1.05);
+
+  box-shadow:
+  0 10px 20px
+  rgba(0,0,0,0.3);
+}
+
+.primary{
+
+  background:var(--primary);
+
+  color:black;
+}
+
+.secondary{
+
+  background:var(--secondary);
+
+  color:white;
+}
+
+/* GRID */
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(320px,1fr));
+
+  gap:28px;
+}
+
+/* GLASS */
+
+.glass{
+
+  background:var(--glass);
+
+  backdrop-filter:blur(8px);
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  box-shadow:
+  0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* WIDGET */
+
+.widget{
+
+  position:relative;
+
+  overflow:hidden;
+
+  padding:30px;
+
+  border-radius:28px;
+
+  transition:
+  transform 0.4s ease,
+  box-shadow 0.4s ease,
+  border 0.4s ease;
+
+  animation:fadeUp 0.8s ease;
+}
+
+.widget:hover{
+
+  transform:
+  translateY(-10px)
+  scale(1.02);
+
+  border:1px solid
+  rgba(255,255,255,0.2);
+
+  box-shadow:
+  0 20px 50px rgba(0,0,0,0.4),
+  0 0 20px var(--primary);
+}
+
+.widget::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  padding:1px;
+
+  border-radius:28px;
+
+  background:
+  linear-gradient(
+  135deg,
+  transparent,
+  rgba(255,255,255,0.3),
+  transparent
+  );
+
+  -webkit-mask:
+  linear-gradient(#fff 0 0)
+  content-box,
+  linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite:xor;
+
+  pointer-events:none;
+}
+
+@keyframes fadeUp{
+
+  from{
+
+    opacity:0;
+
+    transform:
+    translateY(40px);
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+  }
+}
+
+/* TEXT */
+
+.widget h2{
+
+  margin-bottom:22px;
+
+  font-size:24px;
+}
+
+.digital-clock{
+
+  font-size:56px;
+
+  font-weight:700;
+
+  text-align:center;
+
+  transition:0.3s ease;
+}
+
+.display{
+
+  font-size:44px;
+
+  text-align:center;
+
+  margin-bottom:20px;
+
+  transition:0.3s ease;
+}
+
+#greeting,
+.date{
+
+  text-align:center;
+
+  margin-top:10px;
+
+  opacity:0.9;
+}
+
+/* ANALOG */
+
+.hidden{
+  display:none;
+}
+
+.analog-clock{
+
+  width:260px;
+  height:260px;
+
+  border-radius:50%;
+
+  border:8px solid rgba(255,255,255,0.2);
+
+  position:relative;
+
+  margin:auto;
+}
+
+.hand{
+
+  position:absolute;
+
+  bottom:50%;
+  left:50%;
+
+  transform-origin:bottom;
+
+  border-radius:20px;
+}
+
+.hour{
+
+  width:8px;
+  height:70px;
+
+  background:white;
+}
+
+.minute{
+
+  width:5px;
+  height:100px;
+
+  background:var(--primary);
+}
+
+.second{
+
+  width:3px;
+  height:120px;
+
+  background:var(--secondary);
+}
+
+.center-dot{
+
+  position:absolute;
+
+  width:16px;
+  height:16px;
+
+  background:white;
+
+  border-radius:50%;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+}
+
+/* FORMS */
+
+input,
+textarea{
+
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:14px;
+
+  outline:none;
+
+  margin-bottom:12px;
+
+  background:
+  rgba(255,255,255,0.1);
+
+  color:white;
+}
+
+textarea{
+
+  resize:none;
+
+  height:120px;
+}
+
+/* TASK */
+
+.todo-item{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin:12px 0;
+}
+
+/* WORLD */
+
+.world-clock{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  margin:12px 0;
+}
+
+/* PROGRESS */
+
+.progress-ring{
+
+  display:flex;
+
+  justify-content:center;
+
+  margin-bottom:20px;
+}
+
+svg{
+  transform:rotate(-90deg);
+}
+
+#progress{
+
+  stroke-dasharray:565;
+
+  stroke-dashoffset:565;
+
+  transition:1s linear;
+}
+
+/* THEME */
+
+.theme-picker input{
+
+  width:90px;
+  height:50px;
+
+  border:none;
+}
+
+/* FOCUS */
+
+.focus-mode
+.widget:not(.pomodoro-widget){
+
+  display:none;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .digital-clock{
+    font-size:38px;
+  }
+
+  .display{
+    font-size:34px;
+  }
+
+  .analog-clock{
+    width:220px;
+    height:220px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="cursor-glow"
+id="glow"></div>
+
+<div class="dashboard">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div class="title">
+⚡ Ultimate Smart Dashboard
+</div>
+
+<div class="actions">
+
+<button class="primary"
+id="toggleClock">
+Toggle Clock
+</button>
+
+<button class="secondary"
+id="fullscreenBtn">
+Fullscreen
+</button>
+
+<button class="primary"
+id="focusBtn">
+Focus Mode
+</button>
+
+</div>
+</div>
+
+<!-- GRID -->
+
+<div class="grid">
+
+<!-- CLOCK -->
+
+<div class="widget glass draggable">
+
+<h2>Clock</h2>
+
+<div id="digitalMode">
+
+<div class="digital-clock"
+id="clock">
+00:00:00
+</div>
+
+<div id="greeting"></div>
+
+<div class="date"
+id="date"></div>
+
+</div>
+
+<div id="analogMode"
+class="hidden">
+
+<div class="analog-clock">
+
+<div class="hand hour"></div>
+
+<div class="hand minute"></div>
+
+<div class="hand second"></div>
+
+<div class="center-dot"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STOPWATCH -->
+
+<div class="widget glass draggable">
+
+<h2>Stopwatch</h2>
+
+<div class="display"
+id="stopwatch">
+00:00:00
+</div>
+
+<div class="actions">
+
+<button class="primary"
+onclick="startStopwatch()">
+Start
+</button>
+
+<button class="secondary"
+onclick="pauseStopwatch()">
+Pause
+</button>
+
+<button onclick="resetStopwatch()">
+Reset
+</button>
+
+</div>
+
+</div>
+
+<!-- POMODORO -->
+
+<div class="widget glass draggable pomodoro-widget">
+
+<h2>Pomodoro</h2>
+
+<div class="progress-ring">
+
+<svg width="220"
+height="220">
+
+<circle
+cx="110"
+cy="110"
+r="90"
+stroke="#ffffff22"
+stroke-width="10"
+fill="none"
+/>
+
+<circle
+id="progress"
+cx="110"
+cy="110"
+r="90"
+stroke="var(--primary)"
+stroke-width="10"
+fill="none"
+stroke-linecap="round"
+/>
+
+</svg>
+
+</div>
+
+<div class="display"
+id="timerDisplay">
+25:00
+</div>
+
+<div class="actions">
+
+<button class="primary"
+onclick="startPomodoro()">
+Start
+</button>
+
+<button onclick="resetPomodoro()">
+Reset
+</button>
+
+</div>
+
+</div>
+
+<!-- WORLD -->
+
+<div class="widget glass draggable">
+
+<h2>World Clock</h2>
+
+<div class="world-clock">
+<span>🇮🇳 India</span>
+<span id="india"></span>
+</div>
+
+<div class="world-clock">
+<span>🇺🇸 New York</span>
+<span id="newyork"></span>
+</div>
+
+<div class="world-clock">
+<span>🇯🇵 Tokyo</span>
+<span id="tokyo"></span>
+</div>
+
+<div class="world-clock">
+<span>🇬🇧 London</span>
+<span id="london"></span>
+</div>
+
+</div>
+
+<!-- WEATHER -->
+
+<div class="widget glass draggable">
+
+<h2>Weather</h2>
+
+<div class="display">
+☁️ 28°C
+</div>
+
+<p style="text-align:center;">
+Sunny Day
+</p>
+
+</div>
+
+<!-- NOTES -->
+
+<div class="widget glass draggable">
+
+<h2>Notes</h2>
+
+<textarea
+id="notes"
+placeholder="Write notes...">
+</textarea>
+
+</div>
+
+<!-- TASKS -->
+
+<div class="widget glass draggable">
+
+<h2>Tasks</h2>
+
+<input
+type="text"
+id="taskInput"
+placeholder="Add task"
+/>
+
+<button class="primary"
+onclick="addTask()">
+Add
+</button>
+
+<div id="taskList"></div>
+
+</div>
+
+<!-- QUOTE -->
+
+<div class="widget glass draggable">
+
+<h2>Daily Quote</h2>
+
+<div id="quote"></div>
+
+</div>
+
+<!-- BATTERY -->
+
+<div class="widget glass draggable">
+
+<h2>Device Info</h2>
+
+<p id="battery"></p>
+
+<p id="network"></p>
+
+</div>
+
+<!-- THEME -->
+
+<div class="widget glass draggable">
+
+<h2>Theme</h2>
+
+<div class="theme-picker">
+
+<input type="color"
+id="themeColor"
+value="#00e5ff">
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* PARTICLES */
+
+function loadParticles(color){
+
+  tsParticles.load("particles-js",{
+
+    particles:{
+
+      number:{value:40},
+
+      color:{value:color},
+
+      move:{
+        enable:true,
+        speed:1
+      },
+
+      links:{
+        enable:true,
+        color:color
+      }
+    }
+  });
+}
+
+loadParticles("#00e5ff");
+
+/* CURSOR */
+
+const glow=
+document.getElementById("glow");
+
+document.addEventListener(
+"mousemove",
+(e)=>{
+
+  glow.style.left=
+  e.clientX+"px";
+
+  glow.style.top=
+  e.clientY+"px";
+});
+
+/* CLOCK */
+
+function updateClock(){
+
+  const now=new Date();
+
+  document.getElementById("clock")
+  .innerHTML=
+  now.toLocaleTimeString();
+
+  document.getElementById("date")
+  .innerHTML=
+  now.toDateString();
+
+  const hour=
+  now.getHours();
+
+  let greeting="";
+
+  if(hour<12){
+    greeting="Good Morning ☀️";
+  }
+
+  else if(hour<18){
+    greeting="Good Afternoon 🌤";
+  }
+
+  else{
+    greeting="Good Evening 🌙";
+  }
+
+  document.getElementById("greeting")
+  .innerHTML=greeting;
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+/* ANALOG */
+
+function updateAnalog(){
+
+  const now=new Date();
+
+  const sec=
+  now.getSeconds()+
+  now.getMilliseconds()/1000;
+
+  const min=
+  now.getMinutes()+sec/60;
+
+  const hr=
+  (now.getHours()%12)+min/60;
+
+  document.querySelector(".second")
+  .style.transform=
+  `translateX(-50%)
+  rotate(${sec*6}deg)`;
+
+  document.querySelector(".minute")
+  .style.transform=
+  `translateX(-50%)
+  rotate(${min*6}deg)`;
+
+  document.querySelector(".hour")
+  .style.transform=
+  `translateX(-50%)
+  rotate(${hr*30}deg)`;
+
+  requestAnimationFrame(updateAnalog);
+}
+
+updateAnalog();
+
+/* TOGGLE */
+
+document.getElementById("toggleClock")
+.addEventListener("click",()=>{
+
+  document.getElementById("digitalMode")
+  .classList.toggle("hidden");
+
+  document.getElementById("analogMode")
+  .classList.toggle("hidden");
+});
+
+/* FULLSCREEN */
+
+document.getElementById("fullscreenBtn")
+.addEventListener("click",()=>{
+
+  if(!document.fullscreenElement){
+
+    document.documentElement
+    .requestFullscreen();
+  }
+
+  else{
+
+    document.exitFullscreen();
+  }
+});
+
+/* DRAG */
+
+interact(".draggable").draggable({
+
+  listeners:{
+
+    move(event){
+
+      const target=event.target;
+
+      const x=
+      (parseFloat(
+      target.getAttribute("data-x"))
+      ||0)+event.dx;
+
+      const y=
+      (parseFloat(
+      target.getAttribute("data-y"))
+      ||0)+event.dy;
+
+      target.style.transform=
+      `translate(${x}px,${y}px)`;
+
+      target.setAttribute("data-x",x);
+
+      target.setAttribute("data-y",y);
+    }
+  }
+});
+
+/* 3D TILT */
+
+document.querySelectorAll(".widget")
+.forEach((card)=>{
+
+  card.addEventListener(
+  "mousemove",
+  (e)=>{
+
+    const rect=
+    card.getBoundingClientRect();
+
+    const x=
+    e.clientX-rect.left;
+
+    const y=
+    e.clientY-rect.top;
+
+    const rotateY=
+    ((x/rect.width)-0.5)*10;
+
+    const rotateX=
+    ((y/rect.height)-0.5)*-10;
+
+    card.style.transform=
+    `
+    perspective(1000px)
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+    scale(1.02)
+    `;
+  });
+
+  card.addEventListener(
+  "mouseleave",
+  ()=>{
+
+    card.style.transform=
+    `
+    perspective(1000px)
+    rotateX(0deg)
+    rotateY(0deg)
+    scale(1)
+    `;
+  });
+
+});
+
+/* STOPWATCH */
+
+let stopwatchInterval=null;
+
+let stopwatchSeconds=0;
+
+function formatTime(sec){
+
+  const h=
+  Math.floor(sec/3600);
+
+  const m=
+  Math.floor((sec%3600)/60);
+
+  const s=sec%60;
+
+  return `
+  ${String(h).padStart(2,'0')}:
+  ${String(m).padStart(2,'0')}:
+  ${String(s).padStart(2,'0')}
+  `.replace(/\s/g,'');
+}
+
+function startStopwatch(){
+
+  if(stopwatchInterval) return;
+
+  stopwatchInterval=
+  setInterval(()=>{
+
+    stopwatchSeconds++;
+
+    document.getElementById("stopwatch")
+    .innerHTML=
+    formatTime(stopwatchSeconds);
+
+  },1000);
+}
+
+function pauseStopwatch(){
+
+  clearInterval(stopwatchInterval);
+
+  stopwatchInterval=null;
+}
+
+function resetStopwatch(){
+
+  pauseStopwatch();
+
+  stopwatchSeconds=0;
+
+  document.getElementById("stopwatch")
+  .innerHTML="00:00:00";
+}
+
+/* POMODORO */
+
+let pomodoro=1500;
+
+let pomodoroInterval=null;
+
+function updatePomodoro(){
+
+  const min=
+  Math.floor(pomodoro/60);
+
+  const sec=
+  pomodoro%60;
+
+  document.getElementById("timerDisplay")
+  .innerHTML=
+  `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+
+  const progress=
+  565-(pomodoro/1500)*565;
+
+  document.getElementById("progress")
+  .style.strokeDashoffset=
+  progress;
+}
+
+function startPomodoro(){
+
+  if(pomodoroInterval) return;
+
+  pomodoroInterval=
+  setInterval(()=>{
+
+    pomodoro--;
+
+    updatePomodoro();
+
+    if(pomodoro<=0){
+
+      clearInterval(
+      pomodoroInterval
+      );
+
+      alert("Pomodoro Complete!");
+    }
+
+  },1000);
+}
+
+function resetPomodoro(){
+
+  clearInterval(pomodoroInterval);
+
+  pomodoro=1500;
+
+  updatePomodoro();
+}
+
+updatePomodoro();
+
+/* WORLD CLOCK */
+
+function updateWorld(){
+
+  document.getElementById("india")
+  .innerHTML=
+  new Date().toLocaleTimeString(
+  "en-IN",
+  {timeZone:"Asia/Kolkata"}
+  );
+
+  document.getElementById("newyork")
+  .innerHTML=
+  new Date().toLocaleTimeString(
+  "en-US",
+  {timeZone:"America/New_York"}
+  );
+
+  document.getElementById("tokyo")
+  .innerHTML=
+  new Date().toLocaleTimeString(
+  "ja-JP",
+  {timeZone:"Asia/Tokyo"}
+  );
+
+  document.getElementById("london")
+  .innerHTML=
+  new Date().toLocaleTimeString(
+  "en-GB",
+  {timeZone:"Europe/London"}
+  );
+}
+
+updateWorld();
+
+setInterval(updateWorld,1000);
+
+/* NOTES */
+
+const notes=
+document.getElementById("notes");
+
+notes.value=
+localStorage.getItem("notes")||"";
+
+notes.addEventListener(
+"input",
+()=>{
+
+  localStorage.setItem(
+  "notes",
+  notes.value
+  );
+});
+
+/* QUOTES */
+
+const quotes=[
+
+"Discipline creates success.",
+
+"Dream big and stay consistent.",
+
+"Focus on becoming better.",
+
+"Hard work beats talent.",
+
+"Small progress is progress."
+];
+
+document.getElementById("quote")
+.innerHTML=
+quotes[
+Math.floor(Math.random()*quotes.length)
+];
+
+/* TASKS */
+
+function saveTasks(){
+
+  localStorage.setItem(
+  "tasks",
+  document.getElementById("taskList")
+  .innerHTML
+  );
+}
+
+function loadTasks(){
+
+  document.getElementById("taskList")
+  .innerHTML=
+  localStorage.getItem("tasks")||"";
+}
+
+function addTask(){
+
+  const input=
+  document.getElementById("taskInput");
+
+  const value=
+  input.value.trim();
+
+  if(!value) return;
+
+  const div=
+  document.createElement("div");
+
+  div.classList.add("todo-item");
+
+  div.innerHTML=`
+  <input type="checkbox">
+  <span>${value}</span>
+  `;
+
+  document.getElementById("taskList")
+  .appendChild(div);
+
+  input.value="";
+
+  saveTasks();
+}
+
+loadTasks();
+
+/* BATTERY */
+
+if("getBattery" in navigator){
+
+  navigator.getBattery()
+  .then((battery)=>{
+
+    function updateBattery(){
+
+      document.getElementById("battery")
+      .innerHTML=
+      `Battery:
+      ${Math.floor(
+      battery.level*100
+      )}%`;
+    }
+
+    updateBattery();
+
+    battery.addEventListener(
+    "levelchange",
+    updateBattery
+    );
+  });
+}
+
+else{
+
+  document.getElementById("battery")
+  .innerHTML=
+  "Battery API Unsupported";
+}
+
+/* NETWORK */
+
+function updateNetwork(){
+
+  document.getElementById("network")
+  .innerHTML=
+  navigator.onLine
+  ?"🟢 Online"
+  :"🔴 Offline";
+}
+
+window.addEventListener(
+"online",
+updateNetwork
+);
+
+window.addEventListener(
+"offline",
+updateNetwork
+);
+
+updateNetwork();
+
+/* THEME */
+
+const picker=
+document.getElementById("themeColor");
+
+picker.addEventListener(
+"input",
+(e)=>{
+
+  const color=
+  e.target.value;
+
+  document.documentElement
+  .style.setProperty(
+  "--primary",
+  color
+  );
+
+  document.documentElement
+  .style.setProperty(
+  "--secondary",
+  color
+  );
+
+  loadParticles(color);
+
+  localStorage.setItem(
+  "theme",
+  color
+  );
+});
+
+window.onload=()=>{
+
+  const saved=
+  localStorage.getItem("theme");
+
+  if(saved){
+
+    document.documentElement
+    .style.setProperty(
+    "--primary",
+    saved
+    );
+
+    document.documentElement
+    .style.setProperty(
+    "--secondary",
+    saved
+    );
+
+    picker.value=saved;
+
+    loadParticles(saved);
+  }
+};
+
+/* FOCUS MODE */
+
+document.getElementById("focusBtn")
+.addEventListener(
+"click",
+()=>{
+
+  document.body.classList
+  .toggle("focus-mode");
+});
+
+</script>
+
+</body>
+</html>
